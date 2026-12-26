@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e110d" />
+  <title>FITFORM — Train, Fuel, Hydrate</title>
+  <meta name="description" content="A practical guide to getting fit: gym training splits, daily protein targets, and water intake — with interactive calculators and a daily tracker." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e110d'/%3E%3Cpath d='M14 27h8v10h-8zm28 0h8v10h-8zM22 22h5v20h-5zm15 0h5v20h-5zM27 30h10v4H27z' fill='%23c9f63f'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="FITFORM home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M4 12h4v8H4zm20 0h4v8h-4zM8 9h4v14H8zm12 0h4v14h-4zM12 14h8v4h-8z" fill="currentColor"/></svg>
+        </span>
+        FITFORM
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="#pillars">The blueprint</a>
+        <a href="#training">Training</a>
+        <a href="#protein">Protein</a>
+        <a href="#water">Hydration</a>
+        <a href="#tracker">Daily tracker</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav-cta" href="#tracker">Start today <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> THE EVERYDAY FITNESS SYSTEM</p>
+          <h1>Make your body <em>fit</em> —<br />one rep, one gram,<br />one glass at a time.</h1>
+          <p class="hero-lead">Real fitness isn't a 30-day crash. It's a repeatable rhythm: smart gym work to build strength, enough protein to repair and grow, and water to keep every system running.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#training">See the training plan <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#tracker">Open daily tracker</a>
+          </div>
+          <div class="hero-stats" aria-label="Key daily targets">
+            <div><strong>3–4×</strong><span>resistance sessions / week</span></div>
+            <div><strong>1.6–2.2<span class="unit">g/kg</span></strong><span>daily protein target</span></div>
+            <div><strong>30–35<span class="unit">ml/kg</span></strong><span>daily water baseline</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-card">
+            <div class="visual-top">
+              <span class="visual-label">TODAY'S BLUEPRINT</span>
+              <span class="visual-pill">REPEAT DAILY</span>
+            </div>
+            <svg class="dumbbell" viewBox="0 0 420 180" fill="none">
+              <defs>
+                <linearGradient id="bar" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#5e6a4f"/><stop offset=".5" stop-color="#e8f5c8"/><stop offset="1" stop-color="#5e6a4f"/>
+                </linearGradient>
+                <linearGradient id="plate" x1="0" y1="0" x2="0" y2="180" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#dcff73"/><stop offset="1" stop-color="#92b811"/>
+                </linearGradient>
+              </defs>
+              <rect x="70" y="84" width="280" height="12" rx="6" fill="url(#bar)"/>
+              <rect x="34" y="34" width="26" height="112" rx="8" fill="url(#plate)"/>
+              <rect x="66" y="52" width="20" height="76" rx="6" fill="#bfe84a"/>
+              <rect x="360" y="34" width="26" height="112" rx="8" fill="url(#plate)"/>
+              <rect x="334" y="52" width="20" height="76" rx="6" fill="#bfe84a"/>
+              <circle cx="210" cy="90" r="4" fill="#0e110d"/>
+            </svg>
+            <div class="visual-rows">
+              <div class="visual-row"><span>01 / TRAIN</span><span class="bar-track"><i style="width:82%"></i></span><span>Strength + movement</span></div>
+              <div class="visual-row"><span>02 / FUEL</span><span class="bar-track"><i style="width:90%"></i></span><span>Protein every meal</span></div>
+              <div class="visual-row"><span>03 / HYDRATE</span><span class="bar-track"><i style="width:96%"></i></span><span>Water before thirst</span></div>
+            </div>
+          </div>
+          <div class="float-badge float-badge-a">
+            <span class="badge-icon" aria-hidden="true">💧</span>
+            <div><strong>Hydration</strong><small>Fuel every cell</small></div>
+          </div>
+          <div class="float-badge float-badge-b">
+            <span class="badge-icon" aria-hidden="true">🥩</span>
+            <div><strong>Protein</strong><small>Build &amp; repair</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>LIFT CONSISTENTLY</span><i>✳</i><span>EAT ENOUGH PROTEIN</span><i>✳</i><span>DRINK WATER DAILY</span><i>✳</i><span>SLEEP 7–9 HOURS</span><i>✳</i><span>PROGRESS OVER PERFECTION</span><i>✳</i>
+          <span>LIFT CONSISTENTLY</span><i>✳</i><span>EAT ENOUGH PROTEIN</span><i>✳</i><span>DRINK WATER DAILY</span><i>✳</i><span>SLEEP 7–9 HOURS</span><i>✳</i><span>PROGRESS OVER PERFECTION</span><i>✳</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE BLUEPRINT / PILLARS -->
+    <section class="section section-light" id="pillars">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow dark">01 — THE BLUEPRINT</p>
+          <h2>Three habits do most of the work.</h2>
+          <p class="section-lead">You don't need a complicated stack of supplements or a two-hour gym marathon. Get these three right, repeat them for months, and the body changes.</p>
+        </div>
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <div class="pillar-top"><span class="pillar-num">01</span><span class="pillar-icon" aria-hidden="true">🏋️</span></div>
+            <h3>Gym &amp; exercise</h3>
+            <p>Resistance training tells your body to keep and build muscle. Cardio strengthens your heart, improves stamina, and helps you recover between sessions.</p>
+            <ul class="mini-list">
+              <li>2–4 full-body or split sessions weekly</li>
+              <li>150+ min moderate cardio weekly</li>
+              <li>Add a little more weight or reps each week</li>
+            </ul>
+          </article>
+          <article class="pillar-card pillar-accent">
+            <div class="pillar-top"><span class="pillar-num">02</span><span class="pillar-icon" aria-hidden="true">🥚</span></div>
+            <h3>Daily protein</h3>
+            <p>Protein supplies the amino acids that repair muscle after training, keep you full, and protect lean mass while you lose fat.</p>
+            <ul class="mini-list">
+              <li>1.6–2.2 g per kg of body weight</li>
+              <li>Spread across 3–5 meals per day</li>
+              <li>Include a palm-sized portion each time</li>
+            </ul>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-top"><span class="pillar-num">03</span><span class="pillar-icon" aria-hidden="true">💧</span></div>
+            <h3>Daily water</h3>
+            <p>Every contraction, every nutrient delivery, and every temperature-control response depends on fluid. Even mild dehydration hurts strength and focus.</p>
+            <ul class="mini-list">
+              <li>30–35 ml per kg body weight as a base</li>
+              <li>Add 350–700 ml per hour of exercise</li>
+              <li>Sip steadily; pale-straw urine is a good cue</li>
+            </ul>
+          </article>
+        </div>
+        <p class="note-strip"><strong>And the quiet fourth pillar:</strong> 7–9 hours of sleep. Muscle is built while you rest, not only while you lift.</p>
+      </div>
+    </section>
+
+    <!-- TRAINING -->
+    <section class="section section-dark" id="training">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="eyebrow">02 — TRAINING</p>
+            <h2>A week in the gym,<br />mapped out.</h2>
+          </div>
+          <p class="section-lead">A balanced 5-day push / pull / legs + upper / lower split, with two days for rest or light walking. Tap a day to see the session.</p>
+        </div>
+
+        <div class="day-tabs" role="tablist" aria-label="Weekly training days">
+          <button class="day-tab is-active" role="tab" id="tab-mon" aria-controls="panel-workout" aria-selected="true" data-day="mon">Mon <small>Push</small></button>
+          <button class="day-tab" role="tab" id="tab-tue" aria-controls="panel-workout" aria-selected="false" data-day="tue">Tue <small>Pull</small></button>
+          <button class="day-tab" role="tab" id="tab-wed" aria-controls="panel-workout" aria-selected="false" data-day="wed">Wed <small>Legs</small></button>
+          <button class="day-tab" role="tab" id="tab-thu" aria-controls="panel-workout" aria-selected="false" data-day="thu">Thu <small>Upper</small></button>
+          <button class="day-tab" role="tab" id="tab-fri" aria-controls="panel-workout" aria-selected="false" data-day="fri">Fri <small>Lower</small></button>
+          <button class="day-tab" role="tab" id="tab-sat" aria-controls="panel-workout" aria-selected="false" data-day="sat">Sat <small>Cardio</small></button>
+          <button class="day-tab" role="tab" id="tab-sun" aria-controls="panel-workout" aria-selected="false" data-day="sun">Sun <small>Rest</small></button>
+        </div>
+
+        <div class="workout-panel" id="panel-workout" role="tabpanel" aria-labelledby="tab-mon">
+          <div class="workout-side">
+            <span class="workout-kicker" id="workoutDay">MONDAY</span>
+            <h3 id="workoutTitle">Push — Chest, Shoulders, Triceps</h3>
+            <p id="workoutDesc">Pressing movements for the front of the upper body, finished with isolation work for shoulders and triceps.</p>
+            <div class="workout-meta">
+              <div><span>Duration</span><strong id="workoutDuration">50–60 min</strong></div>
+              <div><span>Focus</span><strong id="workoutFocus">Strength &amp; hypertrophy</strong></div>
+              <div><span>Warm-up</span><strong>5–8 min light cardio + shoulder mobility</strong></div>
+            </div>
+            <div class="form-tip">
+              <span aria-hidden="true">✳</span>
+              <p id="workoutTip"><strong>Form cue:</strong> Keep your shoulder blades pulled back and down on presses. Control the weight down for 2–3 seconds.</p>
+            </div>
+          </div>
+          <div class="workout-exercises">
+            <div class="exercise-head"><span>EXERCISE</span><span>SETS × REPS</span><span>REST</span></div>
+            <ul class="exercise-list" id="exerciseList"></ul>
+          </div>
+        </div>
+
+        <div class="principle-grid">
+          <article class="principle">
+            <span class="principle-num">A</span>
+            <h4>Progressive overload</h4>
+            <p>When a workout gets easy, add 2.5–5% more weight or 1–2 more reps. Small, steady increases beat occasional all-out sessions.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-num">B</span>
+            <h4>Full range, controlled tempo</h4>
+            <p>Move through a comfortable full range of motion with good form. Never sacrifice technique to move heavier weight.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-num">C</span>
+            <h4>Daily movement counts</h4>
+            <p>Aim for 7,000–10,000 steps, a brisk walk, or a short mobility routine on rest days. Consistency compounds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROTEIN -->
+    <section class="section section-cream" id="protein">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="eyebrow dark">03 — DAILY PROTEIN</p>
+            <h2>Build the body<br />you train for.</h2>
+          </div>
+          <p class="section-lead">Training creates the signal; protein supplies the material. Calculate a practical daily target, then spread it across your meals so your body can use it well.</p>
+        </div>
+
+        <div class="calc-layout">
+          <form class="calc-card" id="proteinForm">
+            <h3 class="calc-title">Protein target calculator</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="proteinWeight">Body weight</label>
+                <div class="input-unit">
+                  <input type="number" id="proteinWeight" min="30" max="250" step="1" value="70" inputmode="decimal" />
+                  <select id="weightUnit" aria-label="Weight unit">
+                    <option value="kg" selected>kg</option>
+                    <option value="lb">lb</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="activityLevel">Training frequency</label>
+                <select id="activityLevel">
+                  <option value="1.2">Light — 1–2 sessions / week</option>
+                  <option value="1.6" selected>Regular — 3–4 sessions / week</option>
+                  <option value="2.0">Intense — 5–6 sessions / week</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="goal-fieldset">
+              <legend>Your goal</legend>
+              <div class="radio-row">
+                <label><input type="radio" name="goal" value="1.6" /> <span>Fat loss <small>1.6 g/kg</small></span></label>
+                <label><input type="radio" name="goal" value="1.8" checked /> <span>Maintain &amp; tone <small>1.8 g/kg</small></span></label>
+                <label><input type="radio" name="goal" value="2.2" /> <span>Build muscle <small>2.2 g/kg</small></span></label>
+              </div>
+            </fieldset>
+            <button class="btn btn-dark btn-full" type="submit">Calculate my target</button>
+            <p class="calc-fineprint">General guidance for healthy adults. Adjust for medical conditions with a professional.</p>
+          </form>
+
+          <div class="result-card" aria-live="polite">
+            <span class="result-label">YOUR DAILY TARGET</span>
+            <div class="result-big"><strong id="proteinResult">126</strong><span>g / day</span></div>
+            <p class="result-range">Practical range: <strong id="proteinRange">112–154 g</strong> per day</p>
+            <div class="meal-split">
+              <h4>Spread it across the day</h4>
+              <div class="meal-bars" id="mealBars"></div>
+              <p>3–5 meals with <strong>25–40 g</strong> each works better than one huge serving. Include a complete protein source at breakfast, lunch, dinner and a snack.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sources-block">
+          <div class="sources-head">
+            <h3>Easy protein sources</h3>
+            <p>Approximate protein per typical serving — mix animal and plant options to keep meals interesting.</p>
+          </div>
+          <div class="source-grid">
+            <div class="source-item"><span>🥚</span><strong>Eggs</strong><small>3 large · ~18 g</small></div>
+            <div class="source-item"><span>🍗</span><strong>Chicken breast</strong><small>100 g cooked · ~31 g</small></div>
+            <div class="source-item"><span>🐟</span><strong>Tuna / salmon</strong><small>100 g · ~22–25 g</small></div>
+            <div class="source-item"><span>🥛</span><strong>Greek yogurt</strong><small>170 g · ~17 g</small></div>
+            <div class="source-item"><span>🫘</span><strong>Lentils &amp; beans</strong><small>1 cup cooked · ~16–18 g</small></div>
+            <div class="source-item"><span>🧀</span><strong>Cottage cheese</strong><small>150 g · ~17 g</small></div>
+            <div class="source-item"><span>🥤</span><strong>Protein shake</strong><small>1 scoop · ~20–25 g</small></div>
+            <div class="source-item"><span>🌱</span><strong>Tofu / tempeh</strong><small>150 g · ~16–20 g</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATER -->
+    <section class="section section-aqua" id="water">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="eyebrow dark">04 — DAILY WATER</p>
+            <h2>Hydration is<br />performance fuel.</h2>
+          </div>
+          <p class="section-lead">Water regulates temperature, cushions joints, transports nutrients, and keeps muscles contracting efficiently. Start with your body weight, then adjust for training and heat.</p>
+        </div>
+
+        <div class="water-layout">
+          <form class="water-calc" id="waterForm">
+            <h3 class="calc-title">Estimate your daily fluid need</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="waterWeight">Body weight</label>
+                <div class="input-unit">
+                  <input type="number" id="waterWeight" min="30" max="250" step="1" value="70" inputmode="decimal" />
+                  <select id="waterUnit" aria-label="Weight unit">
+                    <option value="kg" selected>kg</option>
+                    <option value="lb">lb</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="waterExercise">Exercise today</label>
+                <select id="waterExercise">
+                  <option value="0">Rest day (0 min)</option>
+                  <option value="0.35" selected>Light — 30–45 min</option>
+                  <option value="0.6">Moderate — 60 min</option>
+                  <option value="0.9">Long / intense — 90+ min</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="waterClimate">Conditions</label>
+              <select id="waterClimate">
+                <option value="0" selected>Temperate / indoor</option>
+                <option value="0.4">Hot or humid weather</option>
+                <option value="0.2">High altitude</option>
+              </select>
+            </div>
+            <button class="btn btn-aqua btn-full" type="submit">Update water goal</button>
+            <p class="calc-fineprint">Includes fluid from food and drinks. Increase further if you sweat heavily; avoid forcing large volumes quickly.</p>
+          </form>
+
+          <div class="water-result">
+            <div class="water-readout">
+              <div class="droplet" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M32 5C20 22 13 31 13 41a19 19 0 0 0 38 0c0-10-7-19-19-36Z" fill="currentColor"/><path d="M22 43c0 6 4 10 10 11" stroke="#0e110d" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45"/></svg>
+              </div>
+              <div>
+                <span class="result-label">RECOMMENDED TODAY</span>
+                <div class="water-big"><strong id="waterGoal">2.8</strong><span>L</span></div>
+                <p id="waterBreakdown">2.45 L base + 0.35 L for training</p>
+              </div>
+            </div>
+            <div class="hydration-rules">
+              <h4>Simple hydration rules</h4>
+              <ul class="mini-list">
+                <li>Drink ~400–500 ml on waking to rehydrate overnight</li>
+                <li>Drink 300–500 ml about 1–2 hours before training</li>
+                <li>Sip 150–250 ml every 15–20 min while exercising</li>
+                <li>Replenish with water + electrolytes after heavy sweating</li>
+                <li>Check colour: pale straw = good, dark amber = drink up</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAILY TRACKER -->
+    <section class="section section-dark" id="tracker">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="eyebrow">05 — DAILY TRACKER</p>
+            <h2>Log it. See it.<br />Repeat it.</h2>
+          </div>
+          <p class="section-lead">A small, no-account dashboard for today's workout, protein and water. Your entries stay in this browser only, saved automatically as you go.</p>
+        </div>
+
+        <div class="tracker-top">
+          <div class="tracker-date">
+            <span>TODAY</span>
+            <strong id="todayDate">—</strong>
+          </div>
+          <div class="tracker-score">
+            <span>DAILY COMPLETION</span>
+            <strong id="dailyScore">0%</strong>
+            <div class="score-track"><i id="scoreFill" style="width:0%"></i></div>
+          </div>
+          <button class="btn btn-ghost btn-small" id="resetDay" type="button">Reset today</button>
+        </div>
+
+        <div class="tracker-grid">
+          <!-- Workout card -->
+          <article class="track-card">
+            <div class="track-card-head"><span class="track-icon" aria-hidden="true">🏋️</span><span class="track-tag">01 / MOVE</span></div>
+            <h3>Workout</h3>
+            <p class="track-sub">Mark today's session complete, or add cardio minutes.</p>
+            <label class="check-row">
+              <input type="checkbox" id="workoutDone" />
+              <span class="check-box" aria-hidden="true"></span>
+              <span>Gym / strength session done</span>
+            </label>
+            <div class="track-control">
+              <label for="cardioMinutes">Cardio / walking minutes</label>
+              <div class="stepper">
+                <button type="button" data-step="cardio" data-amount="-10" aria-label="Subtract 10 minutes">−</button>
+                <output id="cardioValue">0 min</output>
+                <button type="button" data-step="cardio" data-amount="10" aria-label="Add 10 minutes">+</button>
+              </div>
+            </div>
+            <div class="track-progress"><i id="workoutFill" style="width:0%"></i></div>
+            <p class="track-foot" id="workoutFoot">0 / 45 min movement goal</p>
+          </article>
+
+          <!-- Protein card -->
+          <article class="track-card">
+            <div class="track-card-head"><span class="track-icon" aria-hidden="true">🥩</span><span class="track-tag">02 / FUEL</span></div>
+            <h3>Protein</h3>
+            <p class="track-sub">Quick-add a meal, or enter your own amount in grams.</p>
+            <div class="quick-adds">
+              <button type="button" data-protein="20" class="chip">+20g <small>snack</small></button>
+              <button type="button" data-protein="30" class="chip">+30g <small>meal</small></button>
+              <button type="button" data-protein="40" class="chip">+40g <small>big meal</small></button>
+            </div>
+            <div class="custom-add">
+              <input type="number" id="customProtein" min="1" max="200" placeholder="Custom grams" aria-label="Custom protein grams" inputmode="numeric" />
+              <button type="button" id="addCustomProtein">Add</button>
+            </div>
+            <div class="track-progress"><i id="proteinFill" style="width:0%"></i></div>
+            <p class="track-foot"><strong id="proteinLogged">0 g</strong> / <span id="proteinGoalTracker">126 g</span> daily target</p>
+          </article>
+
+          <!-- Water card -->
+          <article class="track-card">
+            <div class="track-card-head"><span class="track-icon" aria-hidden="true">💧</span><span class="track-tag">03 / HYDRATE</span></div>
+            <h3>Water</h3>
+            <p class="track-sub">Log each glass as you drink. Small sips all day beat one big catch-up.</p>
+            <div class="water-adds">
+              <button type="button" data-water="250" class="chip chip-aqua">+250 ml <small>glass</small></button>
+              <button type="button" data-water="500" class="chip chip-aqua">+500 ml <small>bottle</small></button>
+            </div>
+            <div class="custom-add">
+              <input type="number" id="customWater" min="1" max="3000" placeholder="Custom ml" aria-label="Custom water millilitres" inputmode="numeric" />
+              <button type="button" id="addCustomWater">Add</button>
+            </div>
+            <div class="track-progress"><i id="waterFill" style="width:0%"></i></div>
+            <p class="track-foot"><strong id="waterLogged">0 ml</strong> / <span id="waterGoalTracker">2.8 L</span> daily goal</p>
+          </article>
+        </div>
+        <p class="tracker-footnote" id="trackerStatus" aria-live="polite">Saved locally in this browser.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-light" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow dark">06 — GOOD TO KNOW</p>
+          <h2>Questions,<br />answered simply.</h2>
+          <p>Small myths cause big confusion. Here's the practical version.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Do I have to spend hours in the gym to get fit?</summary>
+            <p>No. Three to four well-structured 45–60 minute resistance sessions plus regular walking or cardio is enough for most people. Consistency over months matters far more than session length.</p>
+          </details>
+          <details>
+            <summary>When should I drink protein — is there a magic window?</summary>
+            <p>Total daily protein matters most. Getting 25–40 g per meal across 3–5 meals gives your muscles repeated opportunities to repair. A shake after training is convenient, not mandatory.</p>
+          </details>
+          <details>
+            <summary>Is more water always better?</summary>
+            <p>No — drink to match your body weight, training and heat rather than forcing extreme amounts. Very large volumes in a short time can dilute blood sodium. Use thirst, urine colour and sweat loss as guides.</p>
+          </details>
+          <details>
+            <summary>Can I build muscle and lose fat at the same time?</summary>
+            <p>Yes, especially if you're newer to training or returning after a break. Lift progressively, hit your protein target, keep a modest calorie deficit, and be patient with the scale.</p>
+          </details>
+          <details>
+            <summary>What if I miss a day?</summary>
+            <p>Just resume the next day. One missed workout or glass of water never undoes your progress — quitting for a week does. Aim for 80–90% consistency, not perfection.</p>
+          </details>
+          <details>
+            <summary>How do I know it's working?</summary>
+            <p>Track performance, not just weight: heavier weights or more reps, better energy, steadier hunger, improved sleep, and clothes fitting differently. Take progress photos every 4 weeks.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 12h4v8H4zm20 0h4v8h-4zM8 9h4v14H8zm12 0h4v14h-4zM12 14h8v4h-8z" fill="currentColor"/></svg></span> FITFORM</a>
+        <p>Train with purpose. Eat to support it. Drink to sustain it. Repeat.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#training">Training split</a>
+        <a href="#protein">Protein calculator</a>
+        <a href="#water">Water calculator</a>
+        <a href="#tracker">Daily tracker</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Educational wellness guidance only — not medical advice. Consult a qualified professional for personal health needs.</span>
+      <span>© <span id="year">2026</span> FITFORM</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
